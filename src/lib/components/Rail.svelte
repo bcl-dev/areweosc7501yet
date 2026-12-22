@@ -113,14 +113,19 @@
 </aside>
 
 <style>
+	/* The rail takes the room right of the column, less a gap, between a smallest and a largest width. */
 	.rail {
 		position: fixed;
-		inset-block: 12px;
-		inset-inline: auto 12px;
+		inset-block: var(--rail-inset);
+		inset-inline: auto var(--rail-inset);
 		display: flex;
 		flex-direction: column;
 		gap: var(--rail-gap);
-		inline-size: clamp(80px, 50% - 460px, 480px);
+		inline-size: clamp(
+			var(--rail-min-width),
+			50% - var(--page-column-width) / 2 - var(--rail-content-gap) - var(--rail-inset),
+			var(--rail-max-width)
+		);
 	}
 
 	@media (width < 1100px) {
@@ -252,7 +257,7 @@
 	.label {
 		position: absolute;
 		inset-block-start: 0;
-		inset-inline-end: calc(100% + 12px);
+		inset-inline-end: calc(100% + var(--rail-label-offset));
 		display: flex;
 		flex-direction: column;
 		white-space: nowrap;

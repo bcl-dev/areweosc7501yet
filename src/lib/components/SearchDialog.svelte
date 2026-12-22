@@ -195,7 +195,7 @@
 	.search-dialog {
 		position: absolute;
 		inset-block: calc(var(--scroll-y) + 12vb) auto;
-		inline-size: min(var(--search-dialog-width), 100vi - 32px);
+		inline-size: min(var(--search-dialog-width), 100vi - var(--layout-page-padding-x) * 2);
 		max-inline-size: none;
 		max-block-size: min(var(--search-dialog-max-height), 76vb);
 		padding: 0;
@@ -263,9 +263,7 @@
 	.list {
 		padding-block: 0 var(--search-dialog-results-padding);
 		padding-inline: var(--search-dialog-results-padding);
-		/* stylelint-disable-next-line property-layout-mappings -- overflow-block needs Safari 26 */
 		overflow-y: auto;
-		/* stylelint-disable-next-line plugin/use-baseline -- where it is missing, the page behind scrolls along with the list */
 		overscroll-behavior: contain;
 	}
 
