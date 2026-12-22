@@ -94,7 +94,14 @@
 		list?.querySelector('[aria-selected="true"]')?.scrollIntoView({ block: 'nearest' });
 	};
 
+	// A drag across the dialog's edge, as when selecting text, also ends in a click on the dialog
+	// itself. Only a press that starts and ends outside closes it.
+	let outside = false;
+
 	const onkeydown = (event: KeyboardEvent) => {
+		// Enter also confirms a word in Japanese and other input methods. Safari reports that press as
+		// key code 229 after the word is done.
+		if (event.isComposing || event.keyCode === 229) return;
 		const key = event.ctrlKey ? `Control+${event.key}` : event.key;
 		if (key === 'ArrowDown' || key === 'Control+n') void move(1);
 		else if (key === 'ArrowUp' || key === 'Control+p') void move(-1);
@@ -114,8 +121,14 @@
 		void close();
 	}}
 	onclose={showTrigger}
+	onpointerdown={(event) => {
+		outside = event.target === dialog;
+	}}
+	onpointerup={(event) => {
+		outside &&= event.target === dialog;
+	}}
 	onclick={(event) => {
-		if (event.target === dialog) void close();
+		if (outside && event.target === dialog) void close();
 	}}
 >
 	<div class="field">
