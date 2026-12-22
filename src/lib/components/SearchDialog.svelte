@@ -161,7 +161,7 @@
 										</mark>{:else}{part}{/if}{/each}
 							</span>
 							<span class="state">{match.state}</span>
-							<span class="enter" aria-hidden="true">↵</span>
+							<span class="enter"><Icon name="enter" size={12} /></span>
 						</div>
 					{/each}
 				</div>
@@ -303,15 +303,16 @@
 		border-radius: var(--search-dialog-mark-radius);
 	}
 
-	.state,
-	.enter {
+	.state {
 		font-size: var(--search-dialog-state-size);
 		line-height: var(--search-dialog-state-line-height);
 		color: var(--search-dialog-meta);
 	}
 
 	.enter {
+		display: flex;
 		visibility: hidden;
+		color: var(--search-dialog-meta);
 	}
 
 	.option[aria-selected='true'] .enter {
