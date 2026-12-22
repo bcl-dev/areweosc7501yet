@@ -28,6 +28,24 @@ for (const { name, path } of pages) {
 	}
 }
 
+// The browser's font size setting. The default is 16px, and WCAG asks for text up to 200%.
+for (const [percent, standard] of [
+	[125, 20],
+	[200, 32]
+] as const) {
+	for (const { name, path } of pages.filter((p) => ['index', 'changes'].includes(p.name))) {
+		test(`${name} fits at ${percent}% text`, async ({ page }) => {
+			const session = await page.context().newCDPSession(page);
+			await session.send('Page.setFontSizes', { fontSizes: { standard } });
+			await page.goto(path);
+			const sideways = await page.evaluate(
+				() => document.documentElement.scrollWidth - document.documentElement.clientWidth
+			);
+			expect(sideways).toBe(0);
+		});
+	}
+}
+
 test('share image', async ({ request }, { project }) => {
 	test.skip(project.name !== 'desktop', 'The image is the same on every device.');
 	const response = await request.get('/og.png');

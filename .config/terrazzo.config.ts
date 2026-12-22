@@ -31,10 +31,16 @@ export default defineConfig({
 		css({
 			filename: 'tokens.css',
 			// Primitives print as plain oklch(), with no wide-gamut copies.
-			transform: (token) =>
-				token.$type === 'color' && token.aliasOf === undefined
-					? Option.getOrNull(Option.map(Schema.decodeUnknownOption(Oklch)(token.$value), oklch))
-					: null,
+			transform: (token) => {
+				if (token.aliasOf !== undefined) return null;
+				if (token.$type === 'color')
+					return Option.getOrNull(
+						Option.map(Schema.decodeUnknownOption(Oklch)(token.$value), oklch)
+					);
+				// Sizes follow the reader's font size setting, which is 16 px unless they change it.
+				if (token.$type === 'dimension') return `${token.$value.value / 16}rem`;
+				return null;
+			},
 			permutations: [
 				{ input: { theme: 'light', size: 'desktop' }, prepare: all },
 				{
@@ -47,11 +53,11 @@ export default defineConfig({
 				},
 				{
 					input: { theme: 'light', size: 'tablet' },
-					prepare: changed(':root', '@media (768px <= width < 1100px)')
+					prepare: changed(':root', '@media (48em <= width < 68.75em)')
 				},
 				{
 					input: { theme: 'light', size: 'phone' },
-					prepare: changed(':root', '@media (width < 768px)')
+					prepare: changed(':root', '@media (width < 48em)')
 				}
 			]
 		})
