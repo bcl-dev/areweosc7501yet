@@ -11,8 +11,8 @@
 		"build": "vite build",
 		"preview": "vite preview",
 		"prepare": "svelte-kit sync || echo ''",
-		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
-		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
+		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.svelte.json",
+		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.svelte.json --watch",
 		"lint": "oxlint --config .config/oxlint.config.ts && stylelint --config .config/stylelint.config.ts \"src/**/*.{css,svelte}\"",
 		"format": "oxfmt --config .config/oxfmt.config.ts",
 		"format:check": "pnpm format --check",
@@ -38,6 +38,7 @@
 		"@resvg/resvg-js": "2.6.2",
 		"@sveltejs/adapter-static": "4.0.1",
 		"@sveltejs/kit": "3.5.3",
+		"@sveltejs/ts-content-mapper": "0.2.1",
 		"@sveltejs/vite-plugin-svelte": "7.3.3",
 		"@terrazzo/cli": "2.11.0",
 		"@terrazzo/plugin-css": "2.11.0",
@@ -66,7 +67,7 @@
 		"stylelint-plugin-use-baseline": "1.5.0",
 		"svelte": "5.61.1",
 		"svelte-check": "4.8.1",
-		"typescript": "6.0.3",
+		"typescript": "7.1.2",
 		"vite": "8.4.4",
 		"vitest": "5.1.2"
 	},
@@ -91,6 +92,10 @@
 		],
 		"stylelint": [
 			".config/stylelint.config.ts"
+		],
+		"typescript": [
+			"tsconfig.json",
+			"tsconfig.svelte.json"
 		]
 	}
 }
