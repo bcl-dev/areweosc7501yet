@@ -205,6 +205,19 @@ describe('checkEntry', () => {
 		})
 	);
 
+	it.effect('asks for a look at the note of an entry with a new state', () =>
+		Effect.gen(function* () {
+			const e = yield* entry({
+				repo: 'kovidgoyal/kitty',
+				history: [block('working', 'https://github.com/kovidgoyal/kitty/pull/10657')]
+			});
+			const r = yield* run({ ...e, note: 'Off by default.' }, kitty);
+			expect(r.notes).toEqual([
+				'x has a new state. Make sure the note in data/entries/x.toml is still true.'
+			]);
+		})
+	);
+
 	it.effect('marks a request closed as not planned as error, dated from the close', () =>
 		Effect.gen(function* () {
 			const r = yield* idleTmuxClosedAs('not_planned');

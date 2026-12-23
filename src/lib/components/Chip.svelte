@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { goto } from '$app/navigation';
+	import { navigating } from '$app/state';
 	import { hoverIntent } from '#lib/client/popover.ts';
 	import type { Chip } from '#lib/domain/overview.ts';
 	import MiddleEllipsis from './MiddleEllipsis.svelte';
@@ -20,6 +22,16 @@
 
 	const ontoggle = (event: ToggleEvent) => {
 		open = event.newState === 'open';
+		// A link to the hash that's already in the address does nothing, so a closed popover leaves none.
+		// While another page loads, the hash stays, because goto would cancel that navigation.
+		if (!open && !navigating.to && location.hash === `#${chip.slug}`)
+			void goto(location.pathname + location.search, { replace: true, reset: false });
+	};
+
+	// The hash keeps the popover open when the pointer leaves, and makes the address a link to it.
+	const pin = () => {
+		popover?.showPopover();
+		void goto(`#${chip.slug}`, { replace: true, reset: false });
 	};
 
 	// Keyboard focus opens the popover; Enter or Space moves into it.
@@ -30,18 +42,21 @@
 	const onkeydown = (event: KeyboardEvent) => {
 		if (event.key !== 'Enter' && event.key !== ' ') return;
 		event.preventDefault();
-		popover?.showPopover();
+		pin();
 		popover?.querySelector('a')?.focus();
 	};
 
-	// A mouse click on an open popover keeps it open; touch toggles it natively. The pointer type
-	// comes from the press, because iOS Safari reports a tap's click as a mouse click. A click with
-	// no press, as from a screen reader, toggles.
+	// A click pins the popover. A second one keeps it open with a mouse, and closes it with touch. The
+	// pointer type comes from the press, because iOS Safari reports a tap's click as a mouse click. A
+	// click with no press, as from a screen reader, works like touch.
 	let pointerType = '';
 
 	const onclick = (event: MouseEvent) => {
-		if (pointerType === 'mouse' && open) event.preventDefault();
+		const closes = pointerType !== 'mouse' && popover?.matches(':popover-open');
 		pointerType = '';
+		if (closes) return;
+		event.preventDefault();
+		pin();
 	};
 
 	// Tabbing past the chip and its popover closes it.
@@ -98,7 +113,7 @@
 			{/if}
 		</p>
 		{#if chip.note}
-			<p class="note">Note: {chip.note}</p>
+			<p class="note">Note: {@html chip.note}</p>
 		{/if}
 		<div class="links">
 			<a href={chip.url}>{chip.urlLabel}</a>
@@ -216,13 +231,12 @@
 		position-area: block-start span-all;
 	}
 
-	.status,
-	.note {
-		text-wrap: balance;
-	}
-
 	.status {
 		color: var(--popover-status);
+	}
+
+	.note {
+		overflow-wrap: anywhere;
 	}
 
 	.links {

@@ -93,7 +93,8 @@ export const entryFields = {
 	note: Schema.optionalKey(
 		Schema.String.pipe(
 			Schema.annotateEncoded({
-				description: 'A caveat that the popover shows, such as how to turn support on.'
+				description:
+					'A caveat that the popover shows, such as how to turn support on. It can have Markdown links with absolute or relative URLs, for example [the docs](https://example.com) or [kitty](/#kitty).'
 			})
 		)
 	),

@@ -184,7 +184,9 @@ export const checkEntry = (entry: SlugEntry, now: DateTime.Utc, lastRun: DateTim
 			changes.push({ slug: entry.slug, from: current.state, to: b.state, source: b.source });
 		}
 		if (entry.note !== undefined && changes.some((c) => c.from !== c.to)) {
-			notes.push(`${entry.slug} has a new state. Make sure its note is still true: ${entry.note}`);
+			notes.push(
+				`${entry.slug} has a new state. Make sure the note in data/entries/${entry.slug}.toml is still true.`
+			);
 		}
 		const updated = { ...entry, github: { popular }, history };
 		// The run's date goes in data/checker.toml, so only entries checked by hand keep a date.

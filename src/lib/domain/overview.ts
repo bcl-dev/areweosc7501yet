@@ -1,3 +1,4 @@
+import { marked } from 'marked';
 import { Array, Option, Order } from 'effect';
 import { categoriesByRole, type Category, type Role, roles, states, type State } from './schema.ts';
 import type { Site } from './site.ts';
@@ -27,7 +28,7 @@ export interface Chip {
 	readonly urlLabel: string;
 	readonly state: State;
 	readonly sentence: string;
-	readonly note: string | undefined;
+	readonly note: string;
 	readonly source: string | undefined;
 }
 
@@ -59,7 +60,7 @@ const toChip = (e: SiteEntry): Chip => ({
 	urlLabel: new URL(e.url).host === 'github.com' ? 'GitHub' : 'Website',
 	state: e.state,
 	sentence: e.sentence,
-	note: e.note,
+	note: marked.parseInline(e.note ?? '', { async: false }),
 	source: Option.getOrUndefined(Option.map(Array.last(e.history), (b) => b.source))
 });
 
