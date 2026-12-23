@@ -23,7 +23,7 @@ export interface Week {
 }
 
 /** A short name for the source: the version it shipped in, the PR or issue, the commit, or the kind of page. */
-const sourceLabel = (r: ChangeRow): string => {
+export const sourceLabel = (r: Pick<ChangeRow, 'name' | 'to' | 'source' | 'version'>): string => {
 	const { hostname, pathname } = new URL(r.source);
 	const item = Option.getOrUndefined(Schema.decodeUnknownOption(GitHubItemPath)(pathname));
 	const host = Str.replace(/^www\./u, '')(hostname);
