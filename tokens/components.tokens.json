@@ -216,10 +216,6 @@
 			"$type": "color",
 			"$value": "{state.working}"
 		},
-		"working-text": {
-			"$type": "color",
-			"$value": "{color.accent-strong}"
-		},
 		"blocked": {
 			"$type": "color",
 			"$value": "{state.blocked}"
@@ -314,7 +310,7 @@
 			"$type": "shadow",
 			"$value": "{effect.shadow-surface}"
 		},
-		"title": {
+		"status": {
 			"$type": "color",
 			"$value": "{color.ink}"
 		},
@@ -322,7 +318,7 @@
 			"$type": "color",
 			"$value": "{color.soft}"
 		},
-		"meta": {
+		"links": {
 			"$type": "color",
 			"$value": "{color.muted}"
 		},
@@ -336,7 +332,7 @@
 		},
 		"gap": {
 			"$type": "dimension",
-			"$value": "{space.6}"
+			"$value": "{space.10}"
 		},
 		"radius": {
 			"$type": "dimension",
@@ -350,9 +346,13 @@
 			"$type": "dimension",
 			"$value": "{space.8}"
 		},
-		"meta-gap": {
+		"text-size": {
 			"$type": "dimension",
-			"$value": "{space.2}"
+			"$value": "{font.size.13}"
+		},
+		"text-line-height": {
+			"$type": "dimension",
+			"$value": "{font.line-height.18}"
 		}
 	},
 	"error-card": {

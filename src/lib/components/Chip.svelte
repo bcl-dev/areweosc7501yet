@@ -8,7 +8,6 @@
 
 	let button: HTMLButtonElement | undefined = $state();
 	let popover: HTMLDivElement | undefined = $state();
-	let link: HTMLAnchorElement | undefined = $state();
 	let open = $state(false);
 
 	// Hover opens the popover once the pointer rests on the chip. It waits for the pointer to move,
@@ -32,7 +31,7 @@
 		if (event.key !== 'Enter' && event.key !== ' ') return;
 		event.preventDefault();
 		popover?.showPopover();
-		link?.focus();
+		popover?.querySelector('a')?.focus();
 	};
 
 	// A mouse click on an open popover keeps it open; touch toggles it natively. The pointer type
@@ -85,33 +84,24 @@
 		popover="auto"
 		role="dialog"
 		tabindex="-1"
-		aria-labelledby="popover-{chip.slug}-name"
+		aria-label={chip.name}
 		onpointerenter={(e) => intent?.enter(e)}
 		onpointerleave={(e) => intent?.leave(e)}
 		{ontoggle}
 		{onfocusout}
 	>
-		<div class="head">
-			<StateGlyph state={chip.state} />
-			<p class="title type-small" id="popover-{chip.slug}-name">
-				<a bind:this={link} href={chip.url}>{chip.name}</a>
-			</p>
-			<p
-				class="state type-caption"
-				style:--state-color="var(--status-{chip.state === 'working' ? 'working-text' : chip.state})"
-			>
-				{chip.state}
-			</p>
-		</div>
-		<p class="body type-small">{chip.sentence}</p>
-		{#if chip.note}
-			<p class="body type-small">Note: {chip.note}</p>
-		{/if}
-		<div class="meta type-caption">
+		<p class="status">
 			{#if chip.source}
-				<a href={chip.source}>{chip.sourceLabel}</a>
+				<a href={chip.source}>{chip.sentence}</a>
+			{:else}
+				{chip.sentence}
 			{/if}
-			<p>spec {chip.specRevision} · checked {chip.checked}</p>
+		</p>
+		{#if chip.note}
+			<p class="note">Note: {chip.note}</p>
+		{/if}
+		<div class="links">
+			<a href={chip.url}>{chip.urlLabel}</a>
 		</div>
 	</div>
 </li>
@@ -167,6 +157,8 @@
 		inline-size: min(var(--popover-width), 100vi - var(--layout-page-padding-x) * 2);
 		padding-block: var(--popover-padding-y);
 		padding-inline: var(--popover-padding-x);
+		font-size: var(--popover-text-size);
+		line-height: var(--popover-text-line-height);
 		color: var(--popover-body);
 		background: var(--popover-background);
 		border: 0;
@@ -224,39 +216,30 @@
 		position-area: block-start span-all;
 	}
 
-	.head {
+	.status,
+	.note {
+		text-wrap: balance;
+	}
+
+	.status {
+		color: var(--popover-status);
+	}
+
+	.links {
 		display: flex;
-		gap: var(--popover-gap);
-		align-items: center;
+		justify-content: space-between;
+		color: var(--popover-links);
 	}
 
-	.title {
-		flex: 1;
-		color: var(--popover-title);
-	}
-
-	.state {
-		color: var(--state-color);
-	}
-
-	.meta {
-		display: flex;
-		flex-direction: column;
-		gap: var(--popover-meta-gap);
-		color: var(--popover-meta);
-	}
-
-	.title a,
-	.meta a {
+	.popover a {
 		color: inherit;
 	}
 
-	.title a:hover,
-	.meta a:hover {
+	.popover a:hover {
 		color: var(--link-text-hover);
 	}
 
-	.title a:active {
+	.popover a:active {
 		color: var(--link-text-pressed);
 	}
 </style>
